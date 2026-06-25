@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrawLang Playground</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>DrawLang Studio</h1>
+        <p>Ambiente de Desenvolvimento para Mini-DSL de Automação Visual</p>
+    </header>
+
+    <main class="playground-container">
+        <!-- Painel de Documentação Lateral -->
+        <aside class="docs-panel">
+            <h2>Documentação Rápida</h2>
+            <ul>
+                <li><strong># comentário</strong>: Linhas iniciadas com # são ignoradas.</li>
+                <li><strong>COR [valor]</strong>: Altera a cor (Ex: <code>COR red</code> ou <code>COR #00ff00</code>).</li>
+                <li><strong>MOVER [x] [y]</strong>: Move o ponteiro sem desenhar.</li>
+                <li><strong>LINHA [x] [y]</strong>: Desenha uma linha do ponto atual até (x, y).</li>
+                <li><strong>CIRCULO [raio]</strong>: Desenha um círculo baseado no ponto atual.</li>
+                <li><strong>LIMPAR</strong>: Reseta a tela.</li>
+            </ul>
+        </aside>
+
+        <!-- Área Central de Trabalho -->
+        <section class="editor-area">
+            <div class="control-bar">
+                <button id="btnRun" class="btn-primary">Executar Código</button>
+                <button id="btnClear" class="btn-secondary">Limpar Tela</button>
+            </div>
+            <textarea id="codeEditor" spellcheck="false" placeholder="Digite seu código DrawLang aqui..."></textarea>
+        </section>
+
+        <!-- Painel de Saída e Visualização -->
+        <section class="output-area">
+            <div class="canvas-wrapper">
+                <canvas id="outputCanvas" width="400" height="400"></canvas>
+            </div>
+            <div class="console-wrapper">
+                <h3>Console de Saída</h3>
+                <div id="appConsole" class="console-log"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="interpreter.js"></script>
+</body>
+</html>
